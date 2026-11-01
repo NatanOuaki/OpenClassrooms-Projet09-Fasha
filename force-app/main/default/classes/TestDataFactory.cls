@@ -1,11 +1,11 @@
 /**
  * Reusable test data builders for Account, Product, PricebookEntry, Order and OrderItem.
  */
-@isTest
+@IsTest
 public class TestDataFactory {
 
     public static final String STATUS_DRAFT = 'Draft';
-    public static final String STATUS_ACTIVATED = 'Activated';
+    public static final String STATUS_ACTIVATED = OrderService.STATUS_ACTIVATED;
 
     public static List<Account> createAccounts(Integer numberOfAccounts, Boolean doInsert) {
         List<Account> accounts = new List<Account>();
