@@ -1,7 +1,7 @@
 <template>
-    <template lwc:if={hasOrders}>
+    <template lwc:if={hasOrdersTotal}>
         <div class="slds-box slds-theme_success">
-            <h1>Total des Commandes : {sumOrdersOfCurrentAccount}</h1>
+            <h1>Total des Commandes : {ordersTotal}</h1>
         </div>
     </template>
     <template lwc:else>
