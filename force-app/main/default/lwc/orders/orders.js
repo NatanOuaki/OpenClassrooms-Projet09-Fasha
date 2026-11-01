@@ -1,16 +1,23 @@
-import { LightningElement, api } from 'lwc';
-// TODO - récupérer la méthode apex permettant de faire ce calcul
+import { LightningElement, api, wire } from 'lwc';
+import getSumOrdersByAccount from '@salesforce/apex/MyTeamOrdersController.getSumOrdersByAccount';
 
 export default class Orders extends LightningElement {
-
-    sumOrdersOfCurrentAccount;
     @api recordId;
+    sumOrdersOfCurrentAccount;
+    error;
 
-    connectedCallback() {
-        this.fetchSumOrders();
+    @wire(getSumOrdersByAccount, { accountId: '$recordId' })
+    wiredSumOrders({ data, error }) {
+        if (data !== undefined) {
+            this.sumOrdersOfCurrentAccount = data;
+            this.error = undefined;
+        } else if (error) {
+            this.sumOrdersOfCurrentAccount = undefined;
+            this.error = error;
+        }
     }
 
-    fetchSumOrders() {
-        // TODO - récupérer le montant total des Orders sur le compte avec la méthode apex
+    get hasOrders() {
+        return this.sumOrdersOfCurrentAccount > 0;
     }
 }
