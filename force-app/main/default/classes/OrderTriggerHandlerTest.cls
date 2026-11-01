@@ -1,7 +1,7 @@
-@isTest
-private class UpdateAccountCATest {
+@IsTest
+private class OrderTriggerHandlerTest {
 
-    @isTest
+    @IsTest
     static void shouldUpdateRevenueWhenOrderIsActivated() {
         Account account = TestDataFactory.createAccounts(1, true)[0];
         PricebookEntry entry = TestDataFactory.createPricebookEntry(100);
@@ -16,7 +16,7 @@ private class UpdateAccountCATest {
         Assert.areEqual(1500, result.Chiffre_d_affaire__c, 'Revenue should equal the activated order amount');
     }
 
-    @isTest
+    @IsTest
     static void shouldNotChangeRevenueForDraftOrders() {
         Account account = TestDataFactory.createAccounts(1, true)[0];
         PricebookEntry entry = TestDataFactory.createPricebookEntry(100);
@@ -30,7 +30,7 @@ private class UpdateAccountCATest {
         Assert.isNull(result.Chiffre_d_affaire__c, 'Draft orders must not count in revenue');
     }
 
-    @isTest
+    @IsTest
     static void shouldNotCountActivatedOrderTwiceOnLaterUpdate() {
         Account account = TestDataFactory.createAccounts(1, true)[0];
         PricebookEntry entry = TestDataFactory.createPricebookEntry(100);
@@ -47,7 +47,7 @@ private class UpdateAccountCATest {
         Assert.areEqual(500, result.Chiffre_d_affaire__c, 'A later update must not add the amount again');
     }
 
-    @isTest
+    @IsTest
     static void shouldHandleAccountWithMoreThan100Orders() {
         // Former bug: SOQL + DML inside the loop exceeded governor limits above 100 orders
         Account account = TestDataFactory.createAccounts(1, true)[0];

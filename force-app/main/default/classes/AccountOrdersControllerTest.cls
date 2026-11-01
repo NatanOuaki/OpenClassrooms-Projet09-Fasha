@@ -1,7 +1,7 @@
-@isTest
-private class MyTeamOrdersControllerTest {
+@IsTest
+private class AccountOrdersControllerTest {
 
-    @isTest
+    @IsTest
     static void shouldReturnSumOfActivatedOrdersOfAccountOnly() {
         List<Account> accounts = TestDataFactory.createAccounts(2, true);
         PricebookEntry entry = TestDataFactory.createPricebookEntry(100);
@@ -18,18 +18,18 @@ private class MyTeamOrdersControllerTest {
         TestDataFactory.activateOrders(otherAccountOrders);
 
         Test.startTest();
-        Decimal total = MyTeamOrdersController.getSumOrdersByAccount(accounts[0].Id);
+        Decimal total = AccountOrdersController.getActivatedOrdersTotal(accounts[0].Id);
         Test.stopTest();
 
         Assert.areEqual(600, total, 'Only activated orders of the given account should be summed');
     }
 
-    @isTest
+    @IsTest
     static void shouldReturnZeroWhenAccountHasNoOrder() {
         Account account = TestDataFactory.createAccounts(1, true)[0];
 
         Test.startTest();
-        Decimal total = MyTeamOrdersController.getSumOrdersByAccount(account.Id);
+        Decimal total = AccountOrdersController.getActivatedOrdersTotal(account.Id);
         Test.stopTest();
 
         Assert.areEqual(0, total, 'An account without orders should return 0');

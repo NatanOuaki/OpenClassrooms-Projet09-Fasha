@@ -1,9 +1,9 @@
 import { createElement } from 'lwc';
-import Orders from 'c/orders';
-import getSumOrdersByAccount from '@salesforce/apex/MyTeamOrdersController.getSumOrdersByAccount';
+import AccountOrdersTotal from 'c/accountOrdersTotal';
+import getActivatedOrdersTotal from '@salesforce/apex/AccountOrdersController.getActivatedOrdersTotal';
 
 jest.mock(
-    '@salesforce/apex/MyTeamOrdersController.getSumOrdersByAccount',
+    '@salesforce/apex/AccountOrdersController.getActivatedOrdersTotal',
     () => {
         const { createApexTestWireAdapter } = require('@salesforce/sfdx-lwc-jest');
         return { default: createApexTestWireAdapter(jest.fn()) };
@@ -12,13 +12,13 @@ jest.mock(
 );
 
 function createComponent() {
-    const element = createElement('c-orders', { is: Orders });
+    const element = createElement('c-account-orders-total', { is: AccountOrdersTotal });
     element.recordId = '001000000000001AAA';
     document.body.appendChild(element);
     return element;
 }
 
-describe('c-orders', () => {
+describe('c-account-orders-total', () => {
     afterEach(() => {
         while (document.body.firstChild) {
             document.body.removeChild(document.body.firstChild);
@@ -28,7 +28,7 @@ describe('c-orders', () => {
 
     it('displays the total when the account has orders', async () => {
         const element = createComponent();
-        getSumOrdersByAccount.emit(1354390);
+        getActivatedOrdersTotal.emit(1354390);
         await Promise.resolve();
 
         const success = element.shadowRoot.querySelector('.slds-theme_success');
@@ -39,7 +39,7 @@ describe('c-orders', () => {
 
     it('displays an error when the total is 0', async () => {
         const element = createComponent();
-        getSumOrdersByAccount.emit(0);
+        getActivatedOrdersTotal.emit(0);
         await Promise.resolve();
 
         expect(element.shadowRoot.querySelector('.slds-theme_error')).not.toBeNull();
@@ -48,7 +48,7 @@ describe('c-orders', () => {
 
     it('displays an error when the Apex call fails', async () => {
         const element = createComponent();
-        getSumOrdersByAccount.error();
+        getActivatedOrdersTotal.error();
         await Promise.resolve();
 
         expect(element.shadowRoot.querySelector('.slds-theme_error')).not.toBeNull();

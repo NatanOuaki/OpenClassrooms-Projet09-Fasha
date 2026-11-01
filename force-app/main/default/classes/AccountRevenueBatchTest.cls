@@ -1,7 +1,7 @@
-@isTest
-private class testUpdateAllAccounts {
+@IsTest
+private class AccountRevenueBatchTest {
 
-    @isTest
+    @IsTest
     static void shouldRunBatchWithoutError() {
         Account account = TestDataFactory.createAccounts(1, true)[0];
         PricebookEntry entry = TestDataFactory.createPricebookEntry(1020);
@@ -9,7 +9,7 @@ private class testUpdateAllAccounts {
         TestDataFactory.createOrderItems(orders, entry, 10, 150);
 
         Test.startTest();
-        Id jobId = Database.executeBatch(new UpdateAllAccounts());
+        Id jobId = Database.executeBatch(new AccountRevenueBatch());
         Test.stopTest();
 
         AsyncApexJob job = [SELECT Status, NumberOfErrors FROM AsyncApexJob WHERE Id = :jobId];
