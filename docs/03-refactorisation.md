@@ -50,7 +50,7 @@ Violations modérées conservées volontairement :
 
 - `AvoidLogicInTrigger` : le trigger ne fait qu'aiguiller vers le handler.
 - `AvoidBooleanMethodParameters` et `ExcessiveParameterList` sur `TestDataFactory` : paramètre `doInsert` courant dans une classe de test.
-- `EmptyStatementBlock` sur `AccountRevenueBatch` : `execute` sera rempli à l'étape 4 ; `finish` est imposé par l'interface et reste vide.
+- `EmptyStatementBlock` sur `AccountRevenueBatch.finish` : méthode imposée par l'interface, sans traitement à faire.
 
 ## Déploiement
 
