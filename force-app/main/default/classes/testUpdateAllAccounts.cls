@@ -1,28 +1,19 @@
 @isTest
 private class testUpdateAllAccounts {
 
-    @isTest static void test() {
-        Account acc1 = new Account(Name = 'Test Account 1');
-        insert acc1;
+    @isTest
+    static void shouldRunBatchWithoutError() {
+        Account account = TestDataFactory.createAccounts(1, true)[0];
+        PricebookEntry entry = TestDataFactory.createPricebookEntry(1020);
+        List<Order> orders = TestDataFactory.createOrders(account.Id, 1, 0, true);
+        TestDataFactory.createOrderItems(orders, entry, 10, 150);
 
-        Product2 pd1 = new Product2(Name = 'Chemise Verte longue XYX', Family = 'Chemise');
-        Insert pd1;
- 
-        //Create the PricebookEntry
-        PricebookEntry pbe = new PricebookEntry(
-            Pricebook2Id = Test.getStandardPricebookId(),
-            Product2Id = pd1.Id,
-            UnitPrice = 1020,
-            IsActive = true
-        );
-        Insert pbe;
+        Test.startTest();
+        Id jobId = Database.executeBatch(new UpdateAllAccounts());
+        Test.stopTest();
 
-        Order o1 = new Order(AccountId = acc1.Id);
-        insert o1;
-
-        OrderItem oi1 = new OrderItem (OrderId = o1.Id, PricebookEntryId = pbe.Id, Quantity=10, UnitPrice = 150);
-        insert oi1;
-        OrderItem oi2 = new OrderItem (OrderId = o1.Id, PricebookEntryId = pbe.Id, Quantity=20, UnitPrice = 1000);
-        insert oi2;        
+        AsyncApexJob job = [SELECT Status, NumberOfErrors FROM AsyncApexJob WHERE Id = :jobId];
+        Assert.areEqual('Completed', job.Status, 'The batch should complete');
+        Assert.areEqual(0, job.NumberOfErrors, 'The batch should not raise errors');
     }
 }
