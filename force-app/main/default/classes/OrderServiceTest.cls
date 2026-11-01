@@ -1,7 +1,7 @@
-@isTest
-private class CalculMontantTest {
+@IsTest
+private class OrderServiceTest {
 
-    @isTest
+    @IsTest
     static void shouldComputeNetAmountForSingleOrder() {
         Account account = TestDataFactory.createAccounts(1, true)[0];
         PricebookEntry entry = TestDataFactory.createPricebookEntry(100);
@@ -16,7 +16,7 @@ private class CalculMontantTest {
         Assert.areEqual(950, result.NetAmount__c, 'NetAmount should be TotalAmount - ShipmentCost');
     }
 
-    @isTest
+    @IsTest
     static void shouldComputeNetAmountForEveryOrderInBulk() {
         // Reproduces the Data Loader scenario: 200 order lines on 200 orders in one transaction
         Account account = TestDataFactory.createAccounts(1, true)[0];
@@ -32,7 +32,7 @@ private class CalculMontantTest {
         }
     }
 
-    @isTest
+    @IsTest
     static void shouldHandleMissingShipmentCost() {
         Account account = TestDataFactory.createAccounts(1, true)[0];
         PricebookEntry entry = TestDataFactory.createPricebookEntry(100);
