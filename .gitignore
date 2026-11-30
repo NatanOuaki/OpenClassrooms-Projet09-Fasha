@@ -46,3 +46,6 @@ $RECYCLE.BIN/
 
 # sfdx-git-delta output
 .temp/
+
+# Fichiers intermédiaires des livrables
+livrables/build/
