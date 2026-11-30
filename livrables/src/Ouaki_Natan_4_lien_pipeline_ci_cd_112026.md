@@ -28,6 +28,14 @@ feature/xxx ──PR──► dev ──PR──► main ──push──► Dé
 
 ## Exécution
 
-<figure><img src="docs/screenshots/06-pipeline-github-actions.jpg"><figcaption>Exécutions du pipeline dans GitHub Actions.</figcaption></figure>
+<figure><img src="docs/screenshots/06-pipeline-github-actions.jpg"><figcaption>Exécutions du pipeline : chaque pull request (validation) puis le push sur main (déploiement), toutes réussies.</figcaption></figure>
+
+<figure><img src="docs/screenshots/07-pipeline-deploiement-main.jpg"><figcaption>Déploiement automatique déclenché par la fusion dans main : lint et Jest, puis déploiement Salesforce (14/14 tests Apex).</figcaption></figure>
+
+| Exécution | Déclencheur | Résultat |
+|---|---|---|
+| PR #2 : page Compte vers `dev` | Pull request | Validation réussie, 14 / 14 tests Apex |
+| PR #4 : `dev` vers `main` | Pull request | Validation réussie, 14 / 14 tests Apex, suppressions incluses |
+| Fusion dans `main` | Push | Déploiement réussi, 14 / 14 tests Apex |
 
 Le guide complet de mise en place figure dans la documentation technique (livrable 5).
