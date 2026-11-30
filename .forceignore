@@ -13,3 +13,5 @@ package.xml
 **/tsconfig.json
 
 **/*.ts
+
+.temp/

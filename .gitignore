@@ -43,3 +43,9 @@ $RECYCLE.BIN/
 **/__pycache__/
 **/.venv/
 **/venv/
+
+# sfdx-git-delta output
+.temp/
+
+# Fichiers intermédiaires des livrables
+livrables/build/

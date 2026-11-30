@@ -1,0 +1,12 @@
+<template>
+    <template lwc:if={hasOrdersTotal}>
+        <div class="slds-box slds-theme_success">
+            <h1>Total des Commandes : {ordersTotal}</h1>
+        </div>
+    </template>
+    <template lwc:else>
+        <div class="slds-box slds-theme_error">
+            <h1>Erreur, pas de commandes rattachées à ce compte ou le montant des commandes est égal à 0.</h1>
+        </div>
+    </template>
+</template>

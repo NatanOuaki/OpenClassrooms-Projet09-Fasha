@@ -1,0 +1,14 @@
+public class PerformanceBaselineBatch implements Database.Batchable<SObject> {
+    public Database.QueryLocator start(Database.BatchableContext context) {
+        return Database.getQueryLocator('SELECT Id FROM Account');
+    }
+    public void execute(Database.BatchableContext context, List<Account> accounts) {
+        for (Account account : accounts) {
+            AggregateResult result = [SELECT SUM(TotalAmount) total FROM Order WHERE AccountId = :account.Id AND Status = 'Activated'];
+            account.Chiffre_d_affaire__c = (Decimal) result.get('total');
+            update account;
+        }
+    }
+    public void finish(Database.BatchableContext context) {
+    }
+}
