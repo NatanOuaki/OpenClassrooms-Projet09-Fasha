@@ -75,6 +75,7 @@ jobs:
             FROM="HEAD~1"
           fi
           echo "Delta de $FROM vers HEAD"
+          mkdir -p .temp
           sf sgd source delta --from "$FROM" --to HEAD --output-dir .temp
           echo "--- package.xml"; cat .temp/package/package.xml
           echo "--- destructiveChanges.xml"; cat .temp/destructiveChanges/destructiveChanges.xml
