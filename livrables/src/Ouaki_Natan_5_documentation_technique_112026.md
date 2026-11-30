@@ -169,6 +169,8 @@ Extrait :
     --wait 30
 ```
 
+<figure><img src="docs/screenshots/07-pipeline-deploiement-main.jpg"><figcaption>Exécution du déploiement automatique après la fusion dans main.</figcaption></figure>
+
 ### 6.4 Mise en place
 
 1. Se connecter à l'org avec la CLI : `sf org login web --alias P9`.
