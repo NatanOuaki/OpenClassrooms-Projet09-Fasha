@@ -1,0 +1,109 @@
+name: Salesforce CI/CD
+
+# Pull request vers dev ou main : tests + validation du déploiement (environnement de test).
+# Push sur main (fusion d'une pull request) : tests + déploiement réel (environnement de production).
+on:
+  pull_request:
+    branches:
+      - dev
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: salesforce-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lwc-quality:
+    name: Lint et tests Jest (LWC)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci --ignore-scripts
+
+      - name: ESLint
+        run: npx eslint force-app/main/default/lwc
+
+      - name: Tests Jest avec couverture
+        run: npx sfdx-lwc-jest --coverage
+
+  salesforce:
+    name: ${{ github.event_name == 'push' && 'Déploiement Salesforce' || 'Validation Salesforce' }}
+    needs: lwc-quality
+    runs-on: ubuntu-latest
+    environment: ${{ github.event_name == 'push' && 'production' || 'test' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer Salesforce CLI et sfdx-git-delta
+        run: |
+          npm install --global @salesforce/cli
+          echo y | sf plugins install sfdx-git-delta@6.45.1
+
+      - name: Authentification Salesforce
+        env:
+          SFDX_AUTH_URL: ${{ secrets.SFDX_AUTH_URL }}
+        run: |
+          echo "$SFDX_AUTH_URL" > auth-url.txt
+          sf org login sfdx-url --sfdx-url-file auth-url.txt --alias fasha-org --set-default
+          rm auth-url.txt
+
+      - name: Calculer le delta des métadonnées
+        id: delta
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            FROM="origin/${{ github.base_ref }}"
+          elif git cat-file -e "${{ github.event.before }}^{commit}" 2>/dev/null; then
+            FROM="${{ github.event.before }}"
+          else
+            FROM="HEAD~1"
+          fi
+          echo "Delta de $FROM vers HEAD"
+          sf sgd source delta --from "$FROM" --to HEAD --output-dir .temp
+          echo "--- package.xml"; cat .temp/package/package.xml
+          echo "--- destructiveChanges.xml"; cat .temp/destructiveChanges/destructiveChanges.xml
+          if grep -q "<types>" .temp/package/package.xml .temp/destructiveChanges/destructiveChanges.xml; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Valider le déploiement (pull request)
+        if: github.event_name != 'push' && steps.delta.outputs.has_changes == 'true'
+        run: >
+          sf project deploy validate
+          --manifest .temp/package/package.xml
+          --post-destructive-changes .temp/destructiveChanges/destructiveChanges.xml
+          --test-level RunLocalTests
+          --ignore-warnings
+          --wait 30
+
+      - name: Déployer sur Salesforce (main)
+        if: github.event_name == 'push' && steps.delta.outputs.has_changes == 'true'
+        run: >
+          sf project deploy start
+          --manifest .temp/package/package.xml
+          --post-destructive-changes .temp/destructiveChanges/destructiveChanges.xml
+          --test-level RunLocalTests
+          --ignore-warnings
+          --wait 30
+
+      - name: Aucun changement Salesforce
+        if: steps.delta.outputs.has_changes != 'true'
+        run: echo "Aucune métadonnée modifiée, rien à déployer."
