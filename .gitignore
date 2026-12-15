@@ -49,3 +49,8 @@ $RECYCLE.BIN/
 
 # Fichiers intermédiaires des livrables
 livrables/build/
+
+# Archive de dépôt OpenClassrooms et préparation orale
+livrables/*.zip
+soutenance/
+.vscode/

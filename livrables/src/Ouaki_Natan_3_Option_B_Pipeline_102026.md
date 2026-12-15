@@ -38,4 +38,4 @@ feature/xxx ──PR──► dev ──PR──► main ──push──► Dé
 | PR #4 : `dev` vers `main` | Pull request | Validation réussie, 14 / 14 tests Apex, suppressions incluses |
 | Fusion dans `main` | Push | Déploiement réussi, 14 / 14 tests Apex |
 
-Le guide complet de mise en place figure dans la documentation technique (livrable 5).
+Le guide complet de mise en place figure dans la documentation technique (livrable 4).
